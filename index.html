@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лида: права до 31.12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#C6FF00;--i:#111;--p:#FF2E93}
+*{box-sizing:border-box}
+body{margin:0;background:var(--a);color:var(--i);font-family:'Manrope',system-ui,sans-serif;overflow-x:hidden}
+.u{font-family:'Unbounded',sans-serif}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,56px) clamp(16px,4vw,32px) 72px;display:flex;flex-direction:column;gap:56px}
+[hidden]{display:none!important}
+.pill{font:800 14px 'Unbounded',sans-serif;letter-spacing:.08em;padding:10px 18px;border-radius:999px}
+h1{margin:0;font:900 clamp(2.4rem,9vw,7.2rem)/.95 'Unbounded',sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+h1 span{display:inline-block;background:var(--p);padding:0 .15em;border:4px solid var(--i);box-shadow:8px 8px 0 var(--i);transform:rotate(-2deg)}
+h2{margin:0;font:900 clamp(1.6rem,4vw,3rem) 'Unbounded',sans-serif;text-transform:uppercase}
+.timer{background:var(--i);color:var(--a);border:4px solid var(--i);box-shadow:12px 12px 0 var(--p);border-radius:24px;padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:16px}
+.timer h2{color:#fff;font-size:14px;letter-spacing:.12em;font-weight:800}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 40px}
+.days{font:900 clamp(6rem,24vw,17rem)/.85 'Unbounded',sans-serif;font-variant-numeric:tabular-nums;display:block}
+.dl{display:block;color:#fff;font:800 clamp(1.2rem,3vw,2rem) 'Unbounded',sans-serif;text-transform:uppercase}
+.clock{font:800 clamp(2.2rem,8vw,6rem)/1 'Unbounded',sans-serif;font-variant-numeric:tabular-nums;display:block}
+.cl{display:block;color:#fff;font-weight:800;font-size:clamp(.9rem,2vw,1.2rem);letter-spacing:.2em;text-transform:uppercase}
+.tapes{position:relative;height:170px;margin:0 -10vw}
+.tape{position:absolute;left:0;right:0;overflow:hidden;white-space:nowrap;padding:14px 0;font:900 26px 'Unbounded',sans-serif}
+.tape div{display:inline-flex;width:max-content;animation:tk 22s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+.memes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.meme{background:#fff;border:4px solid var(--i);box-shadow:8px 8px 0 var(--i);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.meme small{font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.meme b{font:900 clamp(1.6rem,3.6vw,2.6rem)/1.05 'Unbounded',sans-serif}
+.segs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.segs i{height:56px;border:4px solid var(--i);border-radius:10px;background:#fff}
+#panic{margin:0;align-self:flex-start;background:var(--i);color:#fff;font:800 clamp(1rem,2.6vw,1.6rem) 'Unbounded',sans-serif;padding:12px 20px;border-radius:14px;animation:wb 1.6s ease-in-out infinite}
+@keyframes wb{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.check{background:#fff;border:4px solid var(--i);box-shadow:12px 12px 0 var(--i);border-radius:24px;padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:24px}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+label{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+input{font:800 1.5rem 'Manrope',sans-serif;letter-spacing:.08em;padding:0 20px;height:68px;border:4px solid var(--i);border-radius:14px;width:100%;text-transform:uppercase;color:var(--i)}
+input::placeholder{color:#555}
+.btn{border:4px solid var(--i);border-radius:14px;font:900 1rem 'Unbounded',sans-serif;cursor:pointer;text-transform:uppercase}
+.go{height:68px;padding:0 32px;background:var(--p);color:var(--i);box-shadow:6px 6px 0 var(--i)}
+.res{min-height:150px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;border-top:4px dashed var(--i);padding-top:24px}
+#stamp{border:8px solid;border-radius:14px;padding:10px 24px;font:900 clamp(1.8rem,5vw,3rem) 'Unbounded',sans-serif;transform:rotate(-7deg);white-space:nowrap}
+#stamp.on{animation:st .4s cubic-bezier(.2,.9,.3,1) both}
+@keyframes st{0%{opacity:0;transform:scale(2.6) rotate(-20deg)}60%{opacity:1;transform:scale(.92) rotate(-7deg)}100%{opacity:1;transform:scale(1) rotate(-7deg)}}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+#toggle{min-height:64px;padding:0 28px;background:var(--i);color:var(--a);box-shadow:6px 6px 0 var(--p)}
+input:focus-visible,button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <span class="pill" style="background:var(--i);color:var(--a);transform:rotate(-3deg)">ДЕЛО № 31.12</span>
+    <span class="pill" style="background:#fff;border:4px solid var(--i);padding:6px 16px;transform:rotate(2deg)">СВИДЕТЕЛИ: ВСЕ ГОСТИ</span>
+  </div>
+  <h1 id="h-no">Лида обещала сдать <span>на права</span> до 31.12</h1>
+  <h1 id="h-yes" hidden>Лида <span>сдала!!!</span> Слово сдержано</h1>
+</header>
+
+<section class="timer" aria-labelledby="tt">
+  <h2 id="tt">Ты справишься! До прав осталось</h2>
+  <div class="row" id="run">
+    <div><span class="days" id="days"></span><span class="dl" id="dl"></span></div>
+    <div style="padding-bottom:8px"><span class="clock" id="clock"></span><span class="cl">часов : минут : секунд</span></div>
+  </div>
+  <div id="won" hidden class="u" style="font-weight:900;font-size:clamp(2.4rem,10vw,8rem);line-height:.95;text-transform:uppercase">Права есть. Таймер умер.</div>
+</section>
+
+<div class="tapes" aria-hidden="true">
+  <div class="tape" style="top:30px;background:var(--p);border-block:4px solid var(--i);transform:rotate(-3deg)"><div id="ta"></div></div>
+  <div class="tape" style="top:70px;background:var(--i);color:var(--a);transform:rotate(2deg)"><div id="tb" style="animation-direction:reverse"></div></div>
+</div>
+
+<section class="memes" aria-label="Мем">
+  <div class="meme" style="transform:rotate(-1.5deg)"><small>Лида на свадьбе</small><b>«Сдам до 31.12, легко!»</b></div>
+  <div class="meme" style="transform:rotate(1.5deg)"><small>Лида сейчас</small><b id="nowmeme"></b></div>
+</section>
+
+<section aria-labelledby="pt" style="display:flex;flex-direction:column;gap:18px">
+  <h2 id="pt">Паникометр</h2>
+  <div class="segs" id="segs"></div>
+  <p id="panic"></p>
+</section>
+
+<section class="check" aria-labelledby="ct">
+  <h2 id="ct" style="line-height:1">Контроль прав</h2>
+  <p style="margin:0;max-width:640px;font-size:1.1rem;font-weight:600;line-height:1.45">Введи номер водительского удостоверения Лиды. Система сверит его с самой строгой базой на свете.</p>
+  <form id="f">
+    <div style="display:flex;flex-direction:column;gap:8px;flex:1 1 280px">
+      <label for="num">Номер удостоверения</label>
+      <input id="num" placeholder="00 00 000000" autocomplete="off" maxlength="20">
+    </div>
+    <button class="btn go">Проверить</button>
+  </form>
+  <div class="res">
+    <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:8px">
+      <p id="att" style="margin:0;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase">Попыток пока нет</p>
+      <p id="verdict" aria-live="polite" style="margin:0;font-size:1.4rem;font-weight:800;line-height:1.3">Пока ничего не введено. База скучает.</p>
+    </div>
+    <div id="stamp" hidden></div>
+  </div>
+</section>
+
+<footer>
+  <p style="margin:0;font-weight:800;font-size:1.05rem">Обещание дано на свадьбе. Назад дороги нет.</p>
+  <button class="btn" id="toggle"></button>
+</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const pl = (n, f) => { const a = n % 100, b = n % 10; return a > 10 && a < 15 ? f[2] : b === 1 ? f[0] : b > 1 && b < 5 ? f[1] : f[2]; };
+const DAYS = ["день", "дня", "дней"];
+const quips = [
+  "Права не найдены. Найден только пассажир.",
+  "Номер отклонён. Попробуй настоящий.",
+  "Инспектор Мурзик проверил: это не права, это абонемент в зал.",
+  "Отказ. Но за старание — зачёт.",
+  "Система смеётся над этим номером.",
+  "Номер принят… шутка. Отказано.",
+  "Права появятся после экзамена, а не после ввода цифр.",
+  "Нейросеть уверена: Лида ещё не сдала. Но верит в неё.",
+  "Это не права, это фантазия. Отказано.",
+  "Сколько раз ни вводи, база не передумает.",
+];
+const levels = ["Спокойствие. Пока.", "Лёгкое волнение", "Потеют ладошки", "Начинается паника", "ПАНИКА. Пишем инструктору!"];
+const palette = ["#2D5BFF","#2D5BFF","#2D5BFF","#FFE600","#FFE600","#FF8A00","#FF8A00","#FF3B30","#FF3B30","#FF3B30"];
+let tries = 0;
+const passed = () => localStorage.getItem("lidaPassed") === "1"; // shortcut: статус хранится только в этом браузере
+
+$("ta").textContent = $("tb").textContent = "";
+$("ta").innerHTML = ("<span>ПРАВА ДО 31.12 ★ ГОСТИ ПОМНЯТ ★ ".repeat(4) + "</span>").repeat(2);
+$("tb").innerHTML = ("<span>ОБЕЩАЛА — СДАВАЙ ★ ТИК-ТАК ★ ".repeat(4) + "</span>").repeat(2);
+$("segs").innerHTML = "<i></i>".repeat(10);
+
+function render() {
+  const now = new Date(), Y = now.getFullYear(), ok = passed();
+  const start = new Date(Y, 7, 8), end = new Date(Y, 11, 31, 23, 59, 59); // свадьба 8 августа; shortcut: только текущий год
+  const ms = Math.max(end - now, 0);
+  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60, s = Math.floor(ms/1e3)%60;
+  const frac = Math.min(Math.max((now - start) / (end - start), 0), 1);
+  const k = ok ? 0 : Math.max(1, Math.round(frac * 10));
+  $("h-no").hidden = ok; $("h-yes").hidden = !ok;
+  $("run").hidden = ok; $("won").hidden = !ok;
+  $("days").textContent = pad(d); $("dl").textContent = pl(d, DAYS);
+  $("clock").textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+  $("nowmeme").textContent = ok ? "*показывает права всем подряд*" : `*смотрит на календарь* Осталось ${d} ${pl(d, DAYS)}.`;
+  [...$("segs").children].forEach((el, i) => el.style.background = i < k ? palette[i] : "#fff");
+  $("panic").textContent = ok ? "Паники нет. Лида — водитель."
+    : ms === 0 ? "ВСЁ. Срок вышел. Пора платить по обещанию." : levels[Math.min(Math.floor(frac * 5), 4)];
+  $("toggle").textContent = ok ? "Вернуть дедлайн" : "Лида сдала!";
+}
+
+$("f").onsubmit = e => {
+  e.preventDefault();
+  const ok = passed(), typed = $("num").value.trim().toUpperCase();
+  tries++;
+  $("att").textContent = "Попытка № " + tries;
+  $("verdict").textContent = ok ? (typed || "Номер") + ": принято. Лида — водитель."
+    : typed ? quips[(tries - 1) % quips.length] : "Пустой номер тоже отклонён.";
+  const st = $("stamp");
+  st.textContent = ok ? "ПРИНЯТО" : "ОТКЛОНЕНО";
+  st.style.color = st.style.borderColor = ok ? "#0B7A3B" : "#D01822";
+  st.hidden = false; st.classList.remove("on"); void st.offsetWidth; st.classList.add("on"); // перезапуск анимации
+  $("num").value = "";
+};
+$("toggle").onclick = () => {
+  localStorage.setItem("lidaPassed", passed() ? "0" : "1");
+  tries = 0; $("stamp").hidden = true; $("att").textContent = "Попыток пока нет";
+  $("verdict").textContent = "Пока ничего не введено. База скучает.";
+  render();
+};
+render(); setInterval(render, 1000);
+</script>
+</body>
+</html>
